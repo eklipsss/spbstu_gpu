@@ -153,13 +153,8 @@ void runTest(const char* testName, std::size_t aHeight, std::size_t commonSize, 
 
 void runGpuСomparisonTest(const char* testName, std::size_t aHeight, std::size_t commonSize, std::size_t bWidth)
 {
-    std::cout << "\n" << testName << "\n\n";
-
     Matrix a = Matrix::full(1.0f, aHeight, commonSize);
     Matrix b = Matrix::full(1.0f, commonSize, bWidth);
-
-    printMatrixSize("A", a);
-    printMatrixSize("B", b);
 
     Matrix gpuSimpleResult(1, 1);
     Matrix gpuSharedResult(1, 1);
@@ -170,7 +165,10 @@ void runGpuСomparisonTest(const char* testName, std::size_t aHeight, std::size_
 
     std::cout << "\n" << testName << "\n\n";
 
-    printMatrixSize("C", gpuSharedResult);
+    printMatrixSize("A", a);
+    printMatrixSize("B", b);
+    printMatrixSize("GPU Simple result C", gpuSimpleResult);
+    printMatrixSize("GPU Shared result C", gpuSharedResult);
 
     std::cout << "\nGPU Simple result C:\n";
     printMatrix(gpuSimpleResult);
@@ -200,7 +198,7 @@ int main()
         runTest("Test 2: sizes are not multiples of TILE_SIZE", 513, 257, 511);
 
         // A: 1024 x 1024, B: 1024 x 1024, C: 1024 x 1024
-        runGpuСomparisonTest("Test 3: GPU Simple vs Shared Сomparison (large matrices)", 1024, 1024, 1024);
+        runGpuСomparisonTest("Test 3: GPU Simple vs Shared Comparison (large matrices)", 1024, 1024, 1024);
     }
     catch (const std::exception& e)
     {
