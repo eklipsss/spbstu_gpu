@@ -1,0 +1,9 @@
+*.user
+
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+
+.vs/
