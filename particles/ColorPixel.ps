@@ -1,0 +1,27 @@
+cbuffer SceneCB : register(b0)
+{
+    row_major float4x4 gMvp;
+    float gPointSize;
+    float3 gLightDir;
+};
+
+struct PSInput
+{
+    float4 pos : SV_POSITION;
+    float4 color : COLOR0;
+    float3 normal : NORMAL0;
+};
+
+float4 main(PSInput input) : SV_TARGET
+{
+    float3 n = normalize(input.normal);
+    float normalLen = length(input.normal);
+
+    if (normalLen < 0.01f)
+        return input.color;
+
+    float3 l = normalize(gLightDir);
+    float diffuse = saturate(dot(n, l));
+    float lighting = 0.40f + 0.60f * diffuse;
+    return float4(input.color.rgb * lighting, input.color.a);
+}

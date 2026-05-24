@@ -1,0 +1,9 @@
+build/
+.vs/
+*.user
+*.suo
+*.VC.db
+*.opensdf
+x64/
+Debug/
+Release/
